@@ -36,6 +36,14 @@ function gameLoop() {
   pen.fillStyle = "green";
   greenY = greenY >= canvas.height ? 0 : greenY + speed * 2.5;
   pen.fillRect(1030, greenY, 500, 1250);
+
+  // Keep the stationary outlines visible when moving blocks pass over them.
+  pen.strokeStyle = "white";
+  pen.lineWidth = 12;
+  for (const x of [10, 520, 1030]) {
+    pen.strokeRect(x + 6, canvas.height - 694, 488, 688);
+  }
+
   requestAnimationFrame(gameLoop);
 }
 
