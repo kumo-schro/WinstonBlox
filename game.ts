@@ -11,7 +11,11 @@ let speed = 2.75;
 function gameLoop() {
   // Clear the previous frame
   pen.clearRect(0, 0, canvas.width, canvas.height);
+  let x = 10;
+  let y = 5250;
 
+  pen.fillStyle = "red";
+  pen.fillRect(x, y, 500, 700);
   // Draw the block
   pen.fillStyle = "red";
   redY = redY + speed;
@@ -34,9 +38,3 @@ function gameLoop() {
 requestAnimationFrame(gameLoop);
 
 console.log(canvas.width, canvas.height);
-
-let x = 10;
-let y = 5250;
-
-pen.fillStyle = "red";
-pen.fillRect(x, y, 500, 700);
