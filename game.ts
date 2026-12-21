@@ -72,3 +72,34 @@ function gameLoop() {
 requestAnimationFrame(gameLoop);
 
 console.log(canvas.width, canvas.height);
+
+function playSound(frequency: number) {
+  const oscillator = audio.createOscillator();
+  const volume = audio.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  oscillator.connect(volume);
+  volume.connect(audio.destination);
+
+  volume.gain.value = 0.2;
+  volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.5);
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime + 0.5);
+}
+const audio = new AudioContext();
+
+const notes = [
+  261.63, // C
+  293.66, // D
+  329.63, // E
+  349.23, // F
+  392.0, // G
+  440.0, // A
+  493.88, // B
+  523.25, // C
+  587.33, // D
+  659.25, // E
+];
