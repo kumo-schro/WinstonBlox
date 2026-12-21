@@ -14,6 +14,13 @@ function gameLoop() {
 
   pen.fillStyle = "red";
   pen.fillRect(10, canvas.height - 700, 500, 700);
+
+  pen.fillStyle = "blue";
+  pen.fillRect(520, canvas.height - 700, 500, 700);
+
+  pen.fillStyle = "green";
+  pen.fillRect(1030, canvas.height - 700, 500, 700);
+
   // Draw the block
   pen.fillStyle = "red";
   redY = redY + speed;
