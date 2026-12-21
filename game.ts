@@ -3,9 +3,9 @@ const pen = canvas.getContext("2d")!;
 
 console.log(canvas.width, canvas.height);
 
-let redY = 0;
-let blueY = 0;
-let greenY = 0;
+let redY = -500;
+let blueY = -500;
+let greenY = -500;
 let speed = 2.75;
 
 function gameLoop() {
