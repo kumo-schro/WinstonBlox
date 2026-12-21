@@ -12,7 +12,9 @@ else
 fi
 mkdir -p docs
 # docs is reserved for the generated Pages site.
-git ls-files -z docs | xargs -0 -r git rm -q --ignore-unmatch --
+git ls-files -z -- "docs/assets/index-*.js" | xargs -0 -r git rm -q --ignore-unmatch --
 cp -R "$tmp/dist/." docs/
 touch docs/.nojekyll
-git add -f docs
+git add -u -- docs
+(cd "$tmp/dist" && find . -type f -print0) | (cd docs && xargs -0 git add -f --)
+git add -f docs/.nojekyll
