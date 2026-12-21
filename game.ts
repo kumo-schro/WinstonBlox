@@ -26,7 +26,7 @@ function gameLoop() {
 
   pen.fillStyle = "green";
   greenY = greenY >= canvas.height ? 0 : greenY + speed * 2.5;
-  pen.fillRect(1530, greenY, 500, 1250);
+  pen.fillRect(1030, greenY, 500, 1250);
   requestAnimationFrame(gameLoop);
 }
 
