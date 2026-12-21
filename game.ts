@@ -22,11 +22,11 @@ function gameLoop() {
 
   pen.fillStyle = "blue";
   blueY = blueY > canvas.height ? 0 : blueY + speed * 2;
-  pen.fillRect(520, blueY, 520, 1250);
+  pen.fillRect(520, blueY, 500, 1250);
 
   pen.fillStyle = "green";
   greenY = greenY >= canvas.height ? 0 : greenY + speed * 2.5;
-  pen.fillRect(1530, greenY, 1530, 1250);
+  pen.fillRect(1530, greenY, 500, 1250);
   requestAnimationFrame(gameLoop);
 }
 
