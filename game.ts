@@ -1,6 +1,34 @@
-const canvas = document.querySelector("canvas")!
-const pen = canvas.getContext("2d")!
-let x = 0
-let y =100
-pen.fillStyle = "red"
-pen.fillRect(x, y, 50, 50)
+const canvas = document.querySelector("canvas")!;
+const pen = canvas.getContext("2d")!;
+
+console.log(canvas.width, canvas.height);
+
+let redY = 0;
+let blueY = 0;
+let greenY = 0;
+let speed = 2.75;
+
+function gameLoop() {
+  // Clear the previous frame
+  pen.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Draw the block
+  pen.fillStyle = "red";
+  redY = redY + speed;
+  if (redY >= canvas.height) {
+    redY = 0;
+  }
+  pen.fillRect(10, redY, 500, 1250);
+
+  pen.fillStyle = "blue";
+  blueY = blueY > canvas.height ? 0 : blueY + speed * 2;
+  pen.fillRect(520, blueY, 520, 1250);
+
+  pen.fillStyle = "green";
+  greenY = greenY >= canvas.height ? 0 : greenY + speed * 2.5;
+  pen.fillRect(1530, greenY, 1530, 1250);
+  requestAnimationFrame(gameLoop);
+}
+
+// Start the game loop
+requestAnimationFrame(gameLoop);
