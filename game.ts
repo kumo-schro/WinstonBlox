@@ -32,3 +32,11 @@ function gameLoop() {
 
 // Start the game loop
 requestAnimationFrame(gameLoop);
+
+console.log(canvas.width, canvas.height);
+
+let x = 10;
+let y = 5250;
+
+pen.fillStyle = "red";
+pen.fillRect(x, y, 500, 700);
