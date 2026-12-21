@@ -77,7 +77,7 @@ function playSound(frequency: number) {
   const oscillator = audio.createOscillator();
   const volume = audio.createGain();
 
-  oscillator.type = "sine";
+  oscillator.type = "square";
   oscillator.frequency.value = frequency;
 
   oscillator.connect(volume);
@@ -103,3 +103,23 @@ const notes = [
   587.33, // D
   659.25, // E
 ];
+canvas.addEventListener("click", (event) => {
+  const rect = canvas.getBoundingClientRect();
+
+  const x = (event.clientX - rect.left) * (canvas.width / rect.width);
+  const y = (event.clientY - rect.top) * (canvas.height / rect.height);
+
+  for (let i = 0; i < sounds.length; i++) {
+    const blockX = 10 + i * 510;
+
+    if (
+      x >= blockX &&
+      x <= blockX + 500 &&
+      y >= canvas.height - 700 &&
+      y <= canvas.height
+    ) {
+      sounds[i].currentTime = 0;
+      sounds[i].play();
+    }
+  }
+});
