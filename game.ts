@@ -61,7 +61,7 @@ function gameLoop() {
   // Keep the stationary outlines visible when moving blocks pass over them.
   pen.strokeStyle = "white";
   pen.lineWidth = 12;
-  for (const x of [10, 520, 1030]) {
+  for (let x = 10; x < canvas.width; x += 510) {
     pen.strokeRect(x + 6, canvas.height - 694, 488, 688);
   }
 
