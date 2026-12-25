@@ -6,6 +6,8 @@ console.log(canvas.width, canvas.height);
 let redY = -500;
 let blueY = -500;
 let greenY = -500;
+let yellowY = -500;
+let purpleY = -500;
 let speed = 2.75;
 
 function gameLoop() {
@@ -57,6 +59,35 @@ function gameLoop() {
   pen.fillStyle = "green";
   greenY = greenY >= canvas.height ? 0 : greenY + speed * 2.5;
   pen.fillRect(1030, greenY, 500, 1250);
+
+   pen.fillStyle = "purple";
+  purpleY = purpleY >= canvas.height ? 0 : purpleY + speed * 2.5;
+  pen.fillRect(1540, purple, 500, 1250);
+
+   pen.fillStyle = "yellow";
+ yellowY = yellowY >= canvas.height ? 0 : yellowY + speed * 2.5;
+  pen.fillRect(2050, yellowY, 500, 1250);
+
+   pen.fillStyle = "red";
+  redY = redY + speed;
+  if (redY >= canvas.height) {
+    redY = 0;
+  }
+  pen.fillRect(2560, redY, 500, 1250);
+
+   pen.fillStyle = "blue";
+  blueY = blueY > canvas.height ? 0 : blueY + speed * 2;
+  pen.fillRect(3070, blueY, 500, 1250);
+
+   pen.fillStyle = "green";
+  greenY = greenY >= canvas.height ? 0 : greenY + speed * 2.5;
+  pen.fillRect(3580, greenY, 500, 1250);
+
+pen.fillStyle = "purple";
+  purpleY = purpleY >= canvas.height ? 0 : purpleY + speed * 2.5;
+  pen.fillRect(1540, purple, 500, 1250);
+
+
 
   // Keep the stationary outlines visible when moving blocks pass over them.
   pen.strokeStyle = "white";
